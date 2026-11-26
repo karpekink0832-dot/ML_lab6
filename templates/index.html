@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Классификатор одежды — Fashion MNIST</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+        h1 { font-size: 1.5rem; }
+        form { border: 1px solid #ddd; border-radius: 8px; padding: 1.25rem; }
+        label { display: block; margin: .75rem 0 .25rem; font-weight: 600; }
+        input[type="file"] { display: block; margin-bottom: .5rem; }
+        button { margin-top: 1rem; padding: .6rem 1.2rem; cursor: pointer; }
+        .result { margin-top: 1.5rem; padding: 1rem; border-radius: 8px; background: #f4f9f4; border: 1px solid #cde5cd; }
+        .error  { margin-top: 1.5rem; padding: 1rem; border-radius: 8px; background: #fff1f0; border: 1px solid #f0c0bd; color: #8b1a1a; }
+        .muted  { color: #666; font-size: .9rem; }
+    </style>
+</head>
+<body>
+    <h1>Классификатор одежды</h1>
+    <p class="muted">Загрузите фото одной вещи. Модель Fashion MNIST определит тип одежды.</p>
+
+    <form action="/" method="post" enctype="multipart/form-data">
+        <label for="file">Фото одежды</label>
+        <input type="file" id="file" name="file" accept="image/*" required>
+
+        <label>
+            <input type="checkbox" name="dark_clothes" value="true">
+            Тёмная одежда на светлом фоне
+        </label>
+
+        <button type="submit">Определить тип</button>
+    </form>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    {% if result %}
+        <div class="result">
+            <h2>Результат</h2>
+            <p><strong>Тип одежды:</strong> {{ result.label }}</p>
+            <p><strong>Уверенность:</strong> {{ result.probability }}</p>
+            {% if result.inverted %}
+                <p class="muted">Изображение было инвертировано (тёмная одежда на светлом фоне).</p>
+            {% endif %}
+            <p class="muted">Файл: {{ result.filename }}</p>
+        </div>
+    {% endif %}
+</body>
+</html>

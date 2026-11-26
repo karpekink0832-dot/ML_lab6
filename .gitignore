@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.Python
+
+# PyCharm
+.idea/
+*.iml
+
+
+# Данные и временные файлы
+*.jpg
+*.jpeg
+*.png
+!static/**/*.png
+
+# Логи и кеш
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.log
